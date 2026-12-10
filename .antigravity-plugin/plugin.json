@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "roblox-studio",
+  "displayName": "Roblox Studio",
+  "version": "0.3.0",
+  "description": "Build, script, and playtest Roblox experiences, connected live to Roblox Studio. Guided setup installs Studio and connects it for you.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Help me make my first Roblox game",
+    "Connect to Roblox Studio",
+    "Continue Roblox setup"
+  ],
+  "author": {
+    "name": "Roblox",
+    "url": "https://create.roblox.com"
+  },
+  "homepage": "https://create.roblox.com/docs/studio/mcp",
+  "repository": "https://github.com/Roblox/roblox-studio-agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "roblox",
+    "roblox-studio",
+    "luau",
+    "game-development",
+    "playtesting"
+  ]
+}
