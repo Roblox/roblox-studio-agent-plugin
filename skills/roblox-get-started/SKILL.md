@@ -5,7 +5,7 @@ description: Get Roblox Studio connected so you can build Roblox games with the 
 
 # Get started with Roblox Studio
 
-This skill gets you to a working Studio connection, then stops. After that, use the Studio tools and Studio's own `skill` tool for the actual work.
+This skill gets you to a working Studio connection, then stops. After that, use the Studio tools and Studio's own skills: `list_roblox_skills` and `get_roblox_skill` (`list_skills` and `skill` in older Studio versions).
 
 It's safe to re-run. Each time, start at step 1 and skip whatever's already done. In a new chat, "continue Roblox setup" picks up where the user left off.
 

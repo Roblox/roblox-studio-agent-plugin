@@ -71,7 +71,7 @@ If **ChatGPT (codex)** isn't listed, use option B or C. Don't create `~/.codex/t
 1. Open ChatGPT **Settings → MCP servers → Add server**.
 2. Name: `Roblox_Studio`.
 3. Command, macOS: `/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP`, or `~/Applications/RobloxStudio.app/...` if Studio is installed there.
-4. Command, Windows: `cmd.exe`, with arguments `/c` and `cd /d %LOCALAPPDATA%\Roblox && .\mcp.bat`.
+4. Command, Windows: `cmd.exe`, with arguments `/c` and `cd /d "%LOCALAPPDATA%\Roblox" && .\mcp.bat`.
 5. Save, restart the app, and open a new chat.
 
 **Option C: Codex CLI.**
@@ -86,24 +86,28 @@ codex mcp add Roblox_Studio -- "$APP/Contents/MacOS/StudioMCP"
 Windows (PowerShell):
 
 ```powershell
-codex mcp add Roblox_Studio '--' cmd.exe /c 'cd /d %LOCALAPPDATA%\Roblox && .\mcp.bat'
+codex mcp add Roblox_Studio '--' cmd.exe /c 'cd /d "%LOCALAPPDATA%\Roblox" && .\mcp.bat'
 ```
 
 Keep the quotes around `'--'`. If `codex` is installed as a PowerShell script shim, PowerShell drops a bare `--` before Codex sees it. `mcp.bat` must run from its own folder, which is why the command changes into `%LOCALAPPDATA%\Roblox` first.
 
 Run `codex mcp list` again and confirm the entry.
 
-**Equivalent `config.toml`.** Use this only if Quick Connect and the CLI are both unavailable. Edit the existing file and keep every other entry.
+**Equivalent `config.toml`.** Use this only if Quick Connect and the CLI are both unavailable. Choose only the block for the user's OS. Edit the existing file and keep every other entry.
+
+macOS:
 
 ```toml
-# macOS
 [mcp_servers.Roblox_Studio]
 command = "/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP"
+```
 
-# Windows
+Windows:
+
+```toml
 [mcp_servers.Roblox_Studio]
 command = "cmd.exe"
-args = ["/c", "cd /d %LOCALAPPDATA%\\Roblox && .\\mcp.bat"]
+args = ["/c", 'cd /d "%LOCALAPPDATA%\Roblox" && .\mcp.bat']
 ```
 
 ### Loading the tools
@@ -147,6 +151,7 @@ If the user asked for more than setup, such as making a game, and has to open a 
 ### Where this can run
 
 - **VS Code on the user's Mac or PC** can run the commands in `install.md` in its terminal. If it runs commands in a sandbox, ask to run the install and open commands (`install.md` sections B and C) outside it, through VS Code's approval prompt. If the user declines, or the sandbox doesn't allow it, walk them through that step. Never change the sandbox's settings.
+- **VS Code on a local Linux desktop** (`uname` prints `Linux`) can't install or open Studio, which runs only on macOS and Windows. Don't run `install.md`. Tell the user they need VS Code and Studio on the same Mac or Windows PC, and keep helping without Studio.
 - **A remote window**, such as Remote - SSH, WSL, a dev container, or Codespaces, runs commands and the plugin's servers on the remote machine, which can't reach Studio. If `uname` prints `Linux`, don't run `install.md`. Tell the user to open a local VS Code window for Studio work, and walk them through each step in the meantime.
 
 ### Duplicates
