@@ -4,6 +4,8 @@ This file has one section per app. **Follow only the section for the app you're 
 
 - Claude Code, Cowork, or claude.ai: read **Claude**.
 - ChatGPT or Codex: read **ChatGPT and Codex**.
+- VS Code, including GitHub Copilot in VS Code: read **VS Code**.
+- Antigravity, the app or the `agy` CLI: read **Antigravity**.
 
 ---
 
@@ -28,6 +30,7 @@ If the user asked for more than setup, such as making a game, and has to start a
 ### Where this can run
 
 - **Claude Code** on the user's Mac or PC can run the commands in `install.md` directly. If it runs commands in a sandbox, run the install and open commands (`install.md` sections B and C) outside it, which shows the user Claude Code's permission prompt. If the user declines, or the sandbox doesn't allow it, walk them through that step. Never change the sandbox's settings.
+- **Claude Code on Linux** (`uname` prints `Linux`) can't install or open Studio, which runs only on macOS and Windows. Don't run `install.md`. Unless the Studio tools already work, tell the user they need Claude Code and Studio on the same Mac or PC, and keep helping without Studio.
 - **Cowork** may run commands in a sandbox that can't reach the user's computer. If a check shows a Linux machine (`uname` prints `Linux`), or a command can't see the user's files, don't run `install.md`. Walk the user through each step instead.
 - **claude.ai chat** can't run Studio's local server. Say so, and keep helping without Studio.
 
@@ -126,3 +129,52 @@ codex mcp remove <other-name>
 ```
 
 In ChatGPT desktop, remove it under **Settings → MCP servers**. Then restart or open a new chat.
+
+---
+
+## VS Code
+
+### Registration
+
+This plugin registers Studio's MCP server itself, so there's nothing to add by hand. **Never register another Studio MCP server in VS Code, and don't turn on Quick Connect for Visual Studio Code in Studio.** The plugin has two servers, `macos` and `windows`, and only the one for the user's OS starts. The other always shows an error, and that's expected.
+
+### Loading the tools
+
+The servers start when VS Code loads the plugin. If Studio wasn't installed at that point, the tools aren't loaded yet. Have the user open the Command Palette, run **MCP: List Servers**, pick the plugin's server for their OS, and choose **Restart**. If the tools still don't appear, have them run **Developer: Reload Window**, open a new chat, and say **continue Roblox setup**.
+
+If the user asked for more than setup, such as making a game, and has to open a new chat, ask them to repeat that request there. Don't say setup is finished while the tools are still missing.
+
+### Where this can run
+
+- **VS Code on the user's Mac or PC** can run the commands in `install.md` in its terminal. If it runs commands in a sandbox, ask to run the install and open commands (`install.md` sections B and C) outside it, through VS Code's approval prompt. If the user declines, or the sandbox doesn't allow it, walk them through that step. Never change the sandbox's settings.
+- **A remote window**, such as Remote - SSH, WSL, a dev container, or Codespaces, runs commands and the plugin's servers on the remote machine, which can't reach Studio. If `uname` prints `Linux`, don't run `install.md`. Tell the user to open a local VS Code window for Studio work, and walk them through each step in the meantime.
+
+### Duplicates
+
+If the Studio tools appear twice, Studio's Quick Connect for **Visual Studio Code** is probably on, or the user added Studio's server by hand, usually as `Roblox_Studio`. Keep the plugin's servers and, with approval, remove the other one: have the user turn off **Visual Studio Code** under **Quick Connect** in Studio (**Assistant → … → Settings → MCP Servers**), or delete the `Roblox_Studio` entry from their user configuration (**MCP: Open User Configuration**). Then have them reload the window.
+
+---
+
+## Antigravity
+
+### Registration
+
+This plugin registers Studio's MCP server itself, so there's nothing to add by hand. **Never register another Studio MCP server in Antigravity, and don't turn on Quick Connect for Antigravity in Studio.** The plugin has two servers, `roblox-studio_macos` and `roblox-studio_windows`, and only the one for the user's OS starts. The other always shows as failed, and that's expected.
+
+### Loading the tools
+
+The servers start when the session starts. If Studio wasn't installed at that point, the tools aren't loaded yet:
+
+- **`agy` CLI:** have the user open `/mcp` and restart the plugin's server for their OS. If that doesn't work, have them start a new session and say **continue Roblox setup**.
+- **Antigravity app:** have the user start a new conversation and say **continue Roblox setup**.
+
+If the user asked for more than setup, such as making a game, and has to start a new session, ask them to repeat that request there. Don't say setup is finished while the tools are still missing.
+
+### Where this can run
+
+- **Antigravity on the user's Mac or PC** can run the commands in `install.md` in its terminal. If it runs commands in a sandbox, ask to run the install and open commands (`install.md` sections B and C) outside it, through Antigravity's approval prompt. If the user declines, or the sandbox doesn't allow it, walk them through that step. Never change the sandbox's settings.
+- **Over SSH, or on Linux** (`uname` prints `Linux`), Antigravity can't reach Studio. Don't run `install.md`. Tell the user they need Antigravity and Roblox Studio on the same Mac or PC, and walk them through each step in the meantime.
+
+### Duplicates
+
+If the Studio tools appear twice, Studio's Quick Connect for **Antigravity** is probably on, or the user added Studio's server by hand, usually as `Roblox_Studio` in `~/.gemini/config/mcp_config.json`. Keep the plugin's servers and, with approval, remove the other one: have the user turn off **Antigravity** under **Quick Connect** in Studio (**Assistant → … → Settings → MCP Servers**), or delete the `Roblox_Studio` entry from that file, keeping every other entry. Then have them start a new session.

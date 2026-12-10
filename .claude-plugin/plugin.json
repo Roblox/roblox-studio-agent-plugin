@@ -1,8 +1,8 @@
 {
   "name": "roblox-studio",
   "displayName": "Roblox Studio",
-  "version": "0.2.3",
-  "description": "Build, script, and playtest Roblox experiences with Claude, connected live to Roblox Studio. Generate models, scenes, avatars, animations, and textures, upload images, and get guided setup.",
+  "version": "0.3.0",
+  "description": "Build, script, and playtest Roblox experiences, connected live to Roblox Studio. Generate models, scenes, avatars, animations, and textures, upload images, and get guided setup.",
   "author": {
     "name": "Roblox",
     "url": "https://create.roblox.com"
@@ -23,7 +23,7 @@
       "command": "/bin/sh",
       "args": [
         "-c",
-        "for candidate in \"/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP\" \"$HOME/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP\"; do [ -x \"$candidate\" ] && exec \"$candidate\"; done; echo \"Roblox Studio MCP was not found. Install or update Roblox Studio, then reconnect.\" >&2; exit 1"
+        "[ \"$(uname)\" = Darwin ] || { echo \"Roblox Studio runs only on macOS and Windows, so this macOS server can't start here.\" >&2; exit 1; }; for candidate in \"/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP\" \"$HOME/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP\"; do [ -x \"$candidate\" ] && exec \"$candidate\"; done; echo \"Roblox Studio MCP was not found. Install or update Roblox Studio, then reconnect.\" >&2; exit 1"
       ]
     },
     "windows": {
