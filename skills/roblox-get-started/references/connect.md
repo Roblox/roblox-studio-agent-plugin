@@ -182,4 +182,4 @@ If the user asked for more than setup, such as making a game, and has to start a
 
 ### Duplicates
 
-If the Studio tools appear twice, Studio's Quick Connect for **Antigravity** is probably on, or the user added Studio's server by hand, usually as `Roblox_Studio` in `~/.gemini/config/mcp_config.json`. Keep the plugin's servers and, with approval, remove the other one: have the user turn off **Antigravity** under **Quick Connect** in Studio (**Assistant → … → Settings → MCP Servers**), or delete the `Roblox_Studio` entry from that file, keeping every other entry. Then have them start a new session.
+If the Studio tools appear twice, Studio's Quick Connect for **Antigravity** is probably on, or the user added Studio's server by hand, usually as `Roblox_Studio` in `~/.gemini/config/mcp_config.json`. Keep the plugin's server and, with approval, remove the other one: have the user turn off **Antigravity** under **Quick Connect** in Studio (**Assistant → … → Settings → MCP Servers**), or delete the `Roblox_Studio` entry from that file, keeping every other entry. Then have them start a new session.
