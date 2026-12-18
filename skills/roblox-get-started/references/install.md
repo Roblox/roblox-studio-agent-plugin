@@ -16,16 +16,15 @@ pgrep -x RobloxStudio >/dev/null && echo RUNNING || echo NOT_RUNNING
 **Windows (PowerShell):**
 
 ```powershell
-$local = "$env:SystemDrive\Users\$env:USERNAME\AppData\Local"
-if (-not (Test-Path -LiteralPath $local)) { $local = $env:LOCALAPPDATA }
+$local = $env:LOCALAPPDATA
 $studio = Get-ChildItem "$local\Roblox\Versions\*\RobloxStudioBeta.exe", "${env:ProgramFiles(x86)}\Roblox\Versions\*\RobloxStudioBeta.exe" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if ($studio) { "INSTALLED $($studio.FullName)" } else { 'NOT_INSTALLED' }
 if (Get-Process RobloxStudioBeta -ErrorAction SilentlyContinue) { 'RUNNING' } else { 'NOT_RUNNING' }
 ```
 
-If nothing printed `INSTALLED`, Studio isn't installed.
+If nothing printed `INSTALLED`, no installation was detected. A sandbox can hide installed files; if the user says Studio is installed, believe them.
 
-On Windows, a sandboxed shell may not be able to see the user's running programs, so `NOT_RUNNING` isn't certain. If the user says Studio is open, believe them.
+On Windows, use `%LOCALAPPDATA%` rather than constructing a path from the drive and username, because the profile directory can be redirected. A sandboxed shell may not be able to see the user's running programs, so `NOT_RUNNING` isn't certain. If the user says Studio is open, believe them.
 
 ## B. Install Studio
 
@@ -37,10 +36,11 @@ DMG="$(mktemp -d)/RobloxStudio.dmg"
 curl -fsSL --max-time 300 -o "$DMG" https://setup.rbxcdn.com/mac/RobloxStudio.dmg
 VOL="$(mktemp -d)"
 hdiutil attach -nobrowse -readonly -mountpoint "$VOL" "$DMG" >/dev/null
+trap 'hdiutil detach "$VOL" >/dev/null 2>&1 || true' EXIT
 INSTALLER="$(find "$VOL" -maxdepth 1 -name '*.app' | head -1)"
-[ -n "$INSTALLER" ] || { hdiutil detach "$VOL" >/dev/null; echo "No installer app found in the disk image." >&2; exit 1; }
+[ -n "$INSTALLER" ] || { echo "No installer app found in the disk image." >&2; exit 1; }
 codesign --verify --deep --strict "$INSTALLER"
-codesign -dv "$INSTALLER" 2>&1 | grep -q '^TeamIdentifier=2CFABCH843$' || { hdiutil detach "$VOL" >/dev/null; echo "Installer is not signed by Roblox. Stopping." >&2; exit 1; }
+codesign -dv "$INSTALLER" 2>&1 | grep -q '^TeamIdentifier=2CFABCH843$' || { echo "Installer is not signed by Roblox. Stopping." >&2; exit 1; }
 open -W "$INSTALLER" &
 for _ in $(seq 1 60); do
   for APP in /Applications/RobloxStudio.app "$HOME/Applications/RobloxStudio.app"; do
@@ -48,7 +48,6 @@ for _ in $(seq 1 60); do
   done
   sleep 5
 done
-hdiutil detach "$VOL" >/dev/null 2>&1 || true
 ```
 
 If it doesn't print `INSTALLED` within 5 minutes, ask the user whether the installer is still running or showed an error. Don't download it again unless they ask.
@@ -57,8 +56,7 @@ If it doesn't print `INSTALLED` within 5 minutes, ask the user whether the insta
 
 ```powershell
 $ProgressPreference = 'SilentlyContinue'
-$local = "$env:SystemDrive\Users\$env:USERNAME\AppData\Local"
-if (-not (Test-Path -LiteralPath $local)) { $local = $env:LOCALAPPDATA }
+$local = $env:LOCALAPPDATA
 $installer = Join-Path $env:TEMP 'RobloxStudioInstaller.exe'
 Invoke-WebRequest -Uri 'https://setup.rbxcdn.com/RobloxStudioInstaller.exe' -OutFile $installer -UseBasicParsing
 $sig = Get-AuthenticodeSignature -FilePath $installer
@@ -90,8 +88,7 @@ for APP in /Applications/RobloxStudio.app "$HOME/Applications/RobloxStudio.app";
 **Windows (PowerShell):**
 
 ```powershell
-$local = "$env:SystemDrive\Users\$env:USERNAME\AppData\Local"
-if (-not (Test-Path -LiteralPath $local)) { $local = $env:LOCALAPPDATA }
+$local = $env:LOCALAPPDATA
 if (-not (Get-Process RobloxStudioBeta -ErrorAction SilentlyContinue)) {
     $studio = Get-ChildItem "$local\Roblox\Versions\*\RobloxStudioBeta.exe", "${env:ProgramFiles(x86)}\Roblox\Versions\*\RobloxStudioBeta.exe" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if ($studio) { Start-Process -FilePath $studio.FullName } else { throw 'Studio is not installed.' }

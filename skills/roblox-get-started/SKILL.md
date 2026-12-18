@@ -5,7 +5,7 @@ description: Get Roblox Studio connected so you can build Roblox games with the 
 
 # Get started with Roblox Studio
 
-This skill gets you to a working Studio connection, then stops. After that, use the Studio tools and Studio's own `skill` tool for the actual work.
+This skill gets you to a working Studio connection, then stops. After that, use the Studio tools and Studio's own skills: `list_roblox_skills` and `get_roblox_skill` (`list_skills` and `skill` in older Studio versions).
 
 It's safe to re-run. Each time, start at step 1 and skip whatever's already done. In a new chat, "continue Roblox setup" picks up where the user left off.
 
@@ -31,7 +31,7 @@ Do as much as you can yourself. The user should only have to approve once, sign 
 
 ## 1. Can this app reach Studio?
 
-Check `connect.md` for where this app can run. If it can't reach a local Studio, say what the user needs, link https://create.roblox.com/docs/studio/setup, and keep helping in the meantime: plan the game, explain Roblox concepts, or write Luau they can paste in later. Don't leave the user at a dead end.
+Check `connect.md` for where this app can run. If it can't reach a local Studio, say what the user needs, link https://create.roblox.com/docs/studio/setup, and keep helping in the meantime: plan the game, explain Roblox concepts, or write Luau they can paste in later. Until Studio is connected, don't rely on memory for Roblox APIs: if you can fetch web pages, start from https://create.roblox.com/docs/llms.txt and follow its "For Code Agents: Start Here" section. Don't leave the user at a dead end.
 
 ## 2. Already connected?
 
@@ -78,4 +78,6 @@ Call `list_roblox_studios`:
 - **Empty list:** no place is open, or the MCP setting is off. Go back to step 5.
 - **Tool unavailable or failing:** go to step 6, then check `troubleshoot.md`.
 
-Once you're connected, tell the user in one line, then get on with what they asked for. For Roblox-specific guidance, call Studio's `skill` tool, which lists the skills available in their Studio version. Don't rerun this skill, and don't add another MCP server.
+**Get back to their work.** If no place is open yet, or the user wants to get back to an earlier one, you can open it for them with `list_place` and `open_place`. Call `list_place` with `source: "recent"` (`"local"` for `.rbxl` files) and offer the few most recent places by name. Then open the one they pick with `open_place`, or a `"templates"` entry such as Baseplate for a new place. Don't open anything they didn't choose. `list_place` only works from Studio's start page, so if it says a place is already open, work in that one. If the user wants a different place, ask them to switch, and don't call `close_place` yourself. Without these tools, ask the user to open the place.
+
+Once you're connected, tell the user in one line, then get on with what they asked for. For Roblox-specific guidance, use Studio's own skills: call `list_roblox_skills` and load the ones that fit with `get_roblox_skill` (`list_skills` and `skill` in older Studio versions), and follow any instructions Studio's server gives. Don't rerun this skill, and don't add another MCP server.

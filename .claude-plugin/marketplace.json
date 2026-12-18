@@ -1,0 +1,16 @@
+{
+  "name": "roblox-studio",
+  "owner": {
+    "name": "Roblox",
+    "url": "https://create.roblox.com"
+  },
+  "description": "Roblox's official plugin for AI assistants, connected live to Roblox Studio.",
+  "plugins": [
+    {
+      "name": "roblox-studio",
+      "source": "./",
+      "description": "Build, script, and playtest Roblox experiences, connected live to Roblox Studio.",
+      "category": "development"
+    }
+  ]
+}
