@@ -2,13 +2,13 @@
 
 Roblox's official plugin for AI assistants. Build, script, playtest, and debug your Roblox experiences by talking to your assistant, connected live to Roblox Studio.
 
-Available for **Claude** (Claude Code and Cowork), **ChatGPT** (the ChatGPT desktop app and Codex), **VS Code** (GitHub Copilot), and the **Antigravity CLI**.
+Available for **Claude** (Cowork and Code), **ChatGPT** (desktop app and Codex), **VS Code** (GitHub Copilot), and **Antigravity** (app and CLI).
 
 ## Install
 
-**Claude Code:** run `/plugin`, search for **Roblox Studio**, and install it. If it isn't listed, run `/plugin install roblox-studio --marketplace Roblox/roblox-studio-agent-plugin`.
+**Claude Cowork:** go to **Customize → Plugins**, find **Roblox Studio**, and install it.
 
-**Claude desktop app (Cowork):** go to **Customize → Plugins**, find **Roblox Studio**, and install it.
+**Claude Code:** run `/plugin`, search for **Roblox Studio**, and install it. If it isn't listed, run `/plugin install roblox-studio --marketplace Roblox/roblox-studio-agent-plugin`.
 
 **ChatGPT desktop app:** open **Plugins**, find **Roblox Studio**, and install it. Then start a new chat.
 
@@ -21,6 +21,8 @@ codex plugin marketplace add Roblox/roblox-studio-agent-plugin
 Then open `/plugins`, install **Roblox Studio**, and start a new thread with `/new`.
 
 **VS Code:** open the Command Palette, run **Chat: Install Plugin from Source**, and enter `https://github.com/Roblox/roblox-studio-agent-plugin`. If you don't see that command, turn on the `chat.plugins.enabled` setting first.
+
+**Antigravity app:** open **Customizations → Plugins**, find **Roblox Studio**, and install it.
 
 **Antigravity CLI:**
 
@@ -87,9 +89,10 @@ The tool set depends on your Studio version. This list is from Studio version 75
 ## Works with
 
 - Roblox Studio on macOS or Windows
-- Claude Code, or Cowork in the Claude desktop app
-- The ChatGPT desktop app (macOS or Windows), or the Codex CLI
-- VS Code with GitHub Copilot, or the Antigravity CLI, running on the same computer as Studio
+- Claude Code or Cowork
+- The ChatGPT desktop app (macOS or Windows) or the Codex CLI
+- VS Code with GitHub Copilot running on the same computer as Studio
+- The Antigravity app or Antigravity CLI, running on the same computer as Studio
 
 Studio's MCP server runs on your computer. claude.ai on the web, ChatGPT web and mobile, and remote or cloud sessions (SSH, WSL, dev containers, Codespaces, or cloud agents) can help you plan and write Luau, but can't connect to Studio.
 
@@ -120,9 +123,9 @@ Each app reads its own manifest. All of them share the skill in `skills/`.
 | App | Manifest | Studio server |
 | --- | --- | --- |
 | Claude Code and Cowork | `.claude-plugin/plugin.json` | `mcpServers` in the manifest |
+| ChatGPT and Codex | `.codex-plugin/plugin.json` | None. Setup registers `Roblox_Studio` |
 | VS Code | `.claude-plugin/plugin.json` (VS Code reads the Claude format) | `mcpServers` in the manifest |
 | Antigravity | `.antigravity-plugin/plugin.json` | `mcp_config.json` |
-| ChatGPT and Codex | `.codex-plugin/plugin.json` | None. Setup registers `Roblox_Studio` |
 
 Keep the `macos` and `windows` server entries identical in `.claude-plugin/plugin.json` and `mcp_config.json`. Don't add a root `.mcp.json`: Codex loads one automatically, which would register Studio's server a second time next to `Roblox_Studio`.
 
